@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="女夷 - 中国古代神话中的花神与春神，研究型文化网站">
+  <title>女夷 · 花神与春神</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 页面Loading动画 -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">女夷 · 花神</p>
+    </div>
+  </div>
+
+  <!-- 阅读进度条 -->
+  <progress class="reading-progress" id="readingProgress" value="0" max="100"></progress>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">女夷 <span>花神</span></a>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="wenxian.html">文献溯源</a></li>
+        <li><a href="yanbian.html">形象演变</a></li>
+        <li><a href="neihan.html">文化内涵</a></li>
+        <li><a href="tech.html">技术总结</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+      <div class="navbar-toggle" id="navbarToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <!-- 暗色模式切换按钮 -->
+      <button class="theme-toggle" id="themeToggle" aria-label="切换主题模式" title="切换明暗主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 主内容 -->
+  <main class="main-content">
+    <section class="banner" id="heroBanner">
+      <div class="banner-parallax-bg"></div>
+      <img src="pictures/banner.png" alt="女夷" onerror="this.style.display='none'">
+      <div class="banner-overlay">
+        <h1 class="gradient-text">女 夷</h1>
+        <p class="typewriter" data-text="中国古代神话中的花神与春神"></p>
+      </div>
+    </section>
+
+    <!-- 女夷背影图 -->
+    <section class="container">
+      <div class="grid-2">
+        <div class="scroll-reveal">
+          <img src="pictures/huashen2.png" alt="女夷背影" class="image-featured" style="margin: 0;" onerror="this.style.display='none'">
+        </div>
+        <div class="scroll-reveal delay-1" style="display: flex; flex-direction: column; justify-content: center;">
+          <h2>关于女夷</h2>
+          <div class="divider-small"></div>
+          <p>女夷是中国古代神话中兼具自然神与人文神属性的重要神祇，主司百花与春天。据《淮南子・天文训》记载：「女夷鼓歌，以司天和，以长百谷禽鸟草木」，她是掌管季节更替与万物生长的春夏长养的花神。</p>
+          <p>女夷的形象在历史长河中不断演变，从原始的自然神祇逐渐演化为具有人文色彩的文化符号，其形象流变既反映了古人对自然时序的认知逻辑，也既承载着中国传统「天人合一」的思想内核与生生不息的生命精神，也深深影响了中国的花神信仰与春祭传统。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能图标 - 3D翻转卡片 -->
+    <section class="container">
+      <h2 class="text-center scroll-reveal">探索女夷文化</h2>
+      <div class="divider"></div>
+      <div class="grid-3">
+        <a href="wenxian.html" class="flip-card scroll-reveal delay-1">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="pictures/tubiao3.png" alt="文献溯源" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2780%27 viewBox=%270 0 80 80%27%3E%3Crect fill=%27%23C53D43%27 opacity=%270.1%27 width=%2780%27 height=%2780%27 rx=%2710%27/%3E%3Ctext x=%2750%27 y=%2755%27 text-anchor=%27middle%27 fill=%27%23C53D43%27 font-size=%2724%27%3E文%3C/text%3E%3C/svg%3E'">
+              <h4>文献溯源</h4>
+              <p>追溯女夷花神记载的历史文献</p>
+            </div>
+            <div class="flip-card-back glass-effect">
+              <h4>文献溯源</h4>
+              <p>收录153条历史文献记载</p>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="yanbian.html" class="flip-card scroll-reveal delay-2">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="pictures/tubiao1.png" alt="形象演变" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2780%27 viewBox=%270 0 80 80%27%3E%3Crect fill=%27%23C53D43%27 opacity=%270.1%27 width=%2780%27 height=%2780%27 rx=%2710%27/%3E%3Ctext x=%2750%27 y=%2755%27 text-anchor=%27middle%27 fill=%27%23C53D43%27 font-size=%2724%27%3E变%3C/text%3E%3C/svg%3E'">
+              <h4>形象演变</h4>
+              <p>梳理女夷形象的历史变迁轨迹</p>
+            </div>
+            <div class="flip-card-back glass-effect">
+              <h4>形象演变</h4>
+              <p>406条形象信息记录</p>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+        <a href="neihan.html" class="flip-card scroll-reveal delay-3">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="pictures/tubiao2.png" alt="文化内涵" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2780%27 height=%2780%27 viewBox=%270 0 80 80%27%3E%3Crect fill=%27%23C53D43%27 opacity=%270.1%27 width=%2780%27 height=%2780%27 rx=%2710%27/%3E%3Ctext x=%2750%27 y=%2755%27 text-anchor=%27middle%27 fill=%27%23C53D43%27 font-size=%2724%27%3E义%3C/text%3E%3C/svg%3E'">
+              <h4>文化内涵</h4>
+              <p>深入分析女夷的文化意义</p>
+            </div>
+            <div class="flip-card-back glass-effect">
+              <h4>文化内涵</h4>
+              <p>442条相关文献记载</p>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="grid-4">
+        <a href="reference/nvyi_records.csv" class="card text-center scroll-reveal stat-card" target="_blank">
+          <h3 class="text-primary count-up" data-target="153">0</h3>
+          <p>花神记载条目</p>
+        </a>
+        <a href="reference/nvyi_appearance.csv" class="card text-center scroll-reveal delay-1 stat-card" target="_blank">
+          <h3 class="text-primary count-up" data-target="406">0</h3>
+          <p>形象信息记录</p>
+        </a>
+        <a href="reference/nvyi_references.csv" class="card text-center scroll-reveal delay-2 stat-card" target="_blank">
+          <h3 class="text-primary count-up" data-target="442">0</h3>
+          <p>相关文献记载</p>
+        </a>
+        <a href="tech.html" class="card text-center scroll-reveal delay-3 stat-card">
+          <h3 class="text-primary count-up" data-target="6">0</h3>
+          <p>专题页面</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 引用 -->
+    <section class="container">
+      <blockquote class="scroll-reveal">
+        <p>「女夷鼓歌以司天和，以长百谷禽兽草木。」</p>
+        <cite>——《淮南子·天文训》</cite>
+      </blockquote>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>女夷 · 花神研究</h3>
+      <p>本网站致力于研究中国古代神话中的花神女夷</p>
+      <p>探索文献记载 · 梳理形象演变 · 挖掘文化内涵</p>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="wenxian.html">文献溯源</a>
+        <a href="yanbian.html">形象演变</a>
+        <a href="neihan.html">文化内涵</a>
+        <a href="about.html">关于</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/petals.js"></script>
+</body>
+</html>

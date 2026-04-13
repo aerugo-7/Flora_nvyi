@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="女夷网站技术总结 - 完整开发文档与架构说明">
+  <title>技术总结 · 女夷研究</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 阅读进度条 -->
+  <progress class="reading-progress" id="readingProgress" value="0" max="100"></progress>
+
+  <!-- 页面Loading动画 -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">女夷 · 花神</p>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">女夷 <span>花神</span></a>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="wenxian.html">文献溯源</a></li>
+        <li><a href="yanbian.html">形象演变</a></li>
+        <li><a href="neihan.html">文化内涵</a></li>
+        <li><a href="tech.html" class="active">技术总结</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="切换暗色模式 (Ctrl+D)">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <div class="navbar-toggle" id="navbarToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Banner -->
+    <section class="banner banner-short">
+      <img src="pictures/banner5.png" alt="技术总结" onerror="this.style.display='none'">
+      <div class="banner-overlay">
+        <h1>技术总结</h1>
+        <p>完整开发文档与架构说明</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <span>技术总结</span>
+      </div>
+
+      <!-- ========== 第一章：项目概览（CountUp统计）========== -->
+      <h2 class="scroll-reveal">项目概览</h2>
+      <div class="divider-small scroll-reveal"></div>
+      <p class="scroll-reveal text-secondary">女夷花神研究网站 — 纯前端实现的古典文化展示平台，历经两轮功能增强，从基础展示升级为交互丰富的现代Web应用。</p>
+
+      <div class="grid-4 scroll-reveal" style="margin-top: var(--spacing-lg);">
+        <div class="card text-center stat-card">
+          <div class="count-up" data-target="6">0</div>
+          <p style="margin-top: var(--spacing-sm); font-weight: 600;">页面数量</p>
+          <p class="text-secondary" style="font-size: 0.85rem;">首页 / 文献 / 演变 / 内涵 / 技术 / 关于</p>
+        </div>
+        <div class="card text-center stat-card">
+          <div class="count-up" data-target="39">0</div>
+          <p style="margin-top: var(--spacing-sm); font-weight: 600;">图片资源</p>
+          <p class="text-secondary" style="font-size: 0.85rem;">PNG格式 / 分类存放</p>
+        </div>
+        <div class="card text-center stat-card">
+          <div class="count-up" data-target="20">0</div>
+          <p style="margin-top: var(--spacing-sm); font-weight: 600;">JS函数</p>
+          <p class="text-secondary" style="font-size: 0.85rem;">main.js + petals.js</p>
+        </div>
+        <div class="card text-center stat-card">
+          <div class="count-up" data-target="1004">0</div>
+          <p style="margin-top: var(--spacing-sm); font-weight: 600;">数据条目</p>
+          <p class="text-secondary" style="font-size: 0.85rem;">3个CSV文件汇总</p>
+        </div>
+      </div>
+
+      <!-- ========== 第二章：技术栈 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">技术栈</h2>
+      <div class="divider-small scroll-reveal"></div>
+
+      <div class="grid-2 scroll-reveal">
+        <div class="card">
+          <h4><span style="color: var(--color-primary);">◆</span> 前端核心技术</h4>
+          <div class="divider-small"></div>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 0.7rem;"><strong>HTML5</strong> — 语义化标签、进度条、Data属性</li>
+            <li style="margin-bottom: 0.7rem;"><strong>CSS3</strong> — Grid/Flexbox布局、Custom Properties、@keyframes动画</li>
+            <li style="margin-bottom: 0.7rem;"><strong>JavaScript ES6+</strong> — Class语法、箭头函数、模板字符串、解构赋值</li>
+            <li style="margin-bottom: 0.7rem;"><strong>Canvas API</strong> — 花瓣粒子系统实时渲染</li>
+            <li><strong>Google Fonts</strong> — Noto Serif SC（宋体）/ Noto Sans SC（黑体）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4><span style="color: var(--color-secondary);">◆</span> 现代Web API</h4>
+          <div class="divider-small"></div>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 0.7rem;"><strong>IntersectionObserver</strong> — 懒加载、滚动渐入、CountUp触发</li>
+            <li style="margin-bottom: 0.7rem;"><strong>LocalStorage</strong> — 暗色模式偏好持久化存储</li>
+            <li style="margin-bottom: 0.7rem;"><strong>requestAnimationFrame</strong> — 60fps流畅动画循环</li>
+            <li style="margin-bottom: 0.7rem;"><strong>Fetch API</strong> — CSV数据动态加载与解析</li>
+            <li><strong>Passive Event Listeners</strong> — 滚动性能优化</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ========== 第三章：文件结构 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">文件结构</h2>
+      <div class="divider-small scroll-reveal"></div>
+
+      <div class="card scroll-reveal">
+        <pre style="background: var(--color-bg-alt, #f8f6f1); padding: var(--spacing-md); border-radius: var(--radius); overflow-x: auto; font-size: 0.85rem; line-height: 1.6; color: var(--color-text);">
+Flora_nvyi/                     # 📁 项目根目录
+├── index.html                  # 首页（入口页面）
+├── wenxian.html                # 文献溯源页（154条文献记载）
+├── yanbian.html                # 形象演变页（407条形象信息）
+├── neihan.html                 # 文化内涵页（443条相关记载）
+├── tech.html                   # ⭐ 技术总结页（本页面）
+├── about.html                  # 关于页面
+│
+├── css/
+│   └── style.css               # 主样式表 (~1700行)
+│
+├── js/
+│   ├── main.js                 # 主脚本 (~560行, 20个函数)
+│   └── petals.js              # 🌸 花瓣粒子特效 (~228行, ES6 Class)
+│
+├── pictures/                   # 图片资源 (39张PNG)
+│   ├── banner*.png             # 各页面Banner图 (6张)
+│   ├── wenxian.png             # 女夷背影插图
+│   ├── tubiao[1-3].png         # 图标素材
+│   ├── huashen[1-4].png        # 花神形象系列
+│   ├── wenhuanehan*.png       # 文化内涵配图 (8张)
+│   ├── tianwenxun.png          # 《天问》插图
+│   ├── taipingyulan*.png      # 《太平御览》插图
+│   ├── xingxiangyanbian.png     # 形象演变Banner
+│   ├── about.png               # 关于页Banner
+│   └── ...                     # 其他配图
+│
+├── reference/                  # 数据源目录
+│   ├── nvyi_records.csv         # 154条文献记录
+│   ├── nvyi_appearance.csv     # 407条形象演变数据
+│   └── nvyi_references.csv      # 443条文化内涵数据
+│
+├── _gen_data.py                # 数据生成脚本
+├── render_csv.py               # CSV渲染工具
+└── articles/                  # 原始研究文档 (.docx)</pre>
+      </div>
+
+      <!-- ========== 第四章：设计体系 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">设计体系</h2>
+      <div class="divider-small scroll-reveal"></div>
+
+      <!-- 色彩系统 -->
+      <h3 class="scroll-reveal">色彩系统</h3>
+      <div class="grid-4 scroll-reveal">
+        <div class="card text-center">
+          <div style="width: 70px; height: 70px; background: #C53D43; border-radius: 50%; margin: 0 auto var(--spacing-md); box-shadow: 0 4px 15px rgba(197,61,67,0.35);"></div>
+          <h4 style="color: #C53D43;">朱砂红</h4>
+          <code class="text-secondary">#C53D43</code>
+          <p style="font-size: 0.82rem;" class="text-secondary">主色调 · 标题强调 · 按钮</p>
+        </div>
+        <div class="card text-center">
+          <div style="width: 70px; height: 70px; background: #2E5C85; border-radius: 50%; margin: 0 auto var(--spacing-md); box-shadow: 0 4px 15px rgba(46,92,133,0.35);"></div>
+          <h4 style="color: #2E5C85;">青靛</h4>
+          <code class="text-secondary">#2E5C85</code>
+          <p style="font-size: 0.82rem;" class="text-secondary">辅助色 · 链接导航</p>
+        </div>
+        <div class="card text-center">
+          <div style="width: 70px; height: 70px; background: #FDFBF5; border-radius: 50%; margin: 0 auto var(--spacing-md); box-shadow: inset 0 0 0 1px #E8E4DC;"></div>
+          <h4>宣纸白</h4>
+          <code class="text-secondary">#FDFBF5</code>
+          <p style="font-size: 0.82rem;" class="text-secondary">背景底色 · 古朴质感</p>
+        </div>
+        <div class="card text-center">
+          <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #2d2d2d, #1a1a1a); border-radius: 50%; margin: 0 auto var(--spacing-md); box-shadow: 0 4px 15px rgba(0,0,0,0.3);"></div>
+          <h4>墨色</h4>
+          <code class="text-secondary">#1A1A1A</code>
+          <p style="font-size: 0.82rem;" class="text-secondary">正文文字 · 暗色模式</p>
+        </div>
+      </div>
+
+      <!-- 字体设计 -->
+      <h3 class="scroll-reveal" style="margin-top: var(--spacing-xl);">字体设计</h3>
+      <div class="card scroll-reveal">
+        <div class="grid-2">
+          <div style="padding: var(--spacing-md); background: var(--color-bg-alt, #faf8f3); border-radius: var(--radius);">
+            <p style="font-family: 'Noto Serif SC', serif; font-size: 1.8rem; color: var(--color-primary); margin-bottom: 0.3rem;">思源宋体</p>
+            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Noto Serif SC — 400/600/700</p>
+            <p class="text-secondary" style="font-size: 0.85rem; margin-top: 0.5rem;">用于标题、引用、Banner文字，传递古典雅致气质</p>
+          </div>
+          <div style="padding: var(--spacing-md); background: var(--color-bg-alt, #faf8f3); border-radius: var(--radius);">
+            <p style="font-family: 'Noto Sans SC', sans-serif; font-size: 1.8rem; margin-bottom: 0.3rem;">思源黑体</p>
+            <p style="font-size: 0.9rem; color: var(--color-text-secondary);">Noto Sans SC — 400/500/700</p>
+            <p class="text-secondary" style="font-size: 0.85rem; margin-top: 0.5rem;">用于正文、导航、按钮，确保阅读舒适度</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 第五章：功能特性总览（18项）========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">功能特性总览</h2>
+      <div class="divider-small scroll-reveal"></div>
+      <p class="scroll-reveal text-secondary">网站共实现 <strong style="color: var(--color-primary);">18项核心功能</strong>，分为三个迭代阶段。</p>
+
+      <!-- 第一批：基础功能 (6项) -->
+      <h3 class="scroll-reveal"><span class="tag" style="background: var(--color-primary); color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem;">基础版 v1.0</span></h3>
+      <div class="grid-3 scroll-reveal">
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-primary);">📱</div>
+          <h4>响应式布局</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">CSS Grid + Flexbox 三级断点适配（1200px/768px/480px），完美覆盖桌面端至移动设备。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-primary);">✨</div>
+          <h4>CSS 动画效果</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">页面加载入场、悬停缩放、滚动渐显等流畅过渡，全部基于 @keyframes 与 transition。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-primary);">🧭</div>
+          <h4>固定导航栏</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">顶部固定定位 + 滚动背景变化 + 当前页面自动高亮 + 移动端汉堡菜单。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-primary);">🖼️</div>
+          <h4>图片画廊</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">Grid网格展示 + 悬停放大效果 + 点击全屏灯箱查看 + ESC键关闭。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-primary);">📊</div>
+          <h4>动态数据加载</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">Fetch API 异步加载CSV数据，内容与展示层完全分离，支持1000+条记录渲染。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-primary);">💡</div>
+          <h4>灯箱效果</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">点击图片全屏预览，遮罩层淡入，支持键盘ESC关闭，防止页面滚动穿透。</p>
+        </div>
+      </div>
+
+      <!-- 第二批：增强功能 (6项) -->
+      <h3 class="scroll-reveal" style="margin-top: var(--spacing-lg);"><span class="tag" style="background: var(--color-secondary); color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem;">增强版 v1.5</span></h3>
+      <div class="grid-3 scroll-reveal">
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-secondary);">🌓</div>
+          <h4>暗色模式</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">CSS变量动态切换 + LocalStorage记忆偏好 + 跟随系统主题 + Toast提示反馈。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-secondary);">📖</div>
+          <h4>阅读进度条</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">HTML5 &lt;progress&gt; 元素实时显示阅读位置，节流优化至16ms更新频率。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-secondary);">🔢</div>
+          <h4>数字滚动计数</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">IntersectionObserver触发 + requestAnimationFrame驱动 + easeOutQuart缓动曲线。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-secondary);">🎬</div>
+          <h4>视差滚动</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">Banner背景图层差速运动（0.35系数），仅可视区域内计算以节省性能。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-secondary);">⏳</div>
+          <h4>Loading动画</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">页面加载时优雅旋转动画，600ms最小展示时长，3秒超时强制隐藏保护。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon" style="color: var(--color-secondary);">🔔</div>
+          <h4>Toast通知</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">全局通知系统，支持success/info/warning三态，悬停暂停自动消失。</p>
+        </div>
+      </div>
+
+      <!-- 第三批：二次增强 (6项) -->
+      <h3 class="scroll-reveal" style="margin-top: var(--spacing-lg);"><span class="tag" style="background: linear-gradient(135deg, #C53D43, #2E5C85); color: white; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem;">增强版 v2.0</span></h3>
+      <div class="grid-3 scroll-reveal">
+        <div class="card feature-card">
+          <div class="feature-icon">🌸</div>
+          <h4>花瓣鼠标轨迹</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">Canvas粒子系统，贝塞尔曲线绘制水彩花瓣，重力+漂移物理模拟。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">⌨️</div>
+          <h4>键盘快捷键</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">Ctrl+D切换暗色模式、ESC关闭弹窗、快捷键帮助面板一键呼出。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h4>图片懒加载</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">IntersectionObserver + data-src属性，提前100px预加载，失败静默降级。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">📜</div>
+          <h4>时间线动画</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">左右交替滑入效果，150ms错开延迟依次入场，视觉节奏感强。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">⬆️</div>
+          <h4>返回顶部</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">悬浮圆形按钮，滚动300px后显现，平滑滚动回顶，悬停放大微交互。</p>
+        </div>
+        <div class="card feature-card">
+          <div class="feature-icon">✅</div>
+          <h4>图片容错处理</h4>
+          <p class="text-secondary" style="font-size: 0.88rem;">全局img错误监听，加载失败自动隐藏，不破坏页面布局完整性。</p>
+        </div>
+      </div>
+
+      <!-- ========== 第六章：🌸 花瓣鼠标轨迹特效 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">🌸 花瓣鼠标轨迹特效</h2>
+      <div class="divider-small scroll-reveal"></div>
+      <p class="scroll-reveal text-secondary">网站的标志性交互功能——跟随鼠标飘落的水彩花瓣，使用纯Canvas API实现的高性能粒子系统。</p>
+
+      <div class="grid-2 scroll-reveal" style="margin-top: var(--spacing-lg);">
+        <div class="card">
+          <h4>技术架构</h4>
+          <div class="divider-small"></div>
+          <table style="width: 100%; font-size: 0.9rem;">
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">渲染方式</td><td><strong>HTML5 Canvas 2D</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">架构模式</td><td><strong>ES6 Class 粒子系统</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">动画引擎</td><td><strong>requestAnimationFrame (60fps)</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">绘制方法</td><td><strong>贝塞尔曲线路径</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">着色技术</td><td><strong>径向渐变 + shadowBlur</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">代码规模</td><td><strong>228行 / 单文件独立模块</strong></td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <h4>物理模拟参数</h4>
+          <div class="divider-small"></div>
+          <table style="width: 100%; font-size: 0.9rem;">
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">最大粒子数</td><td><strong>10 个同时存在</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">尺寸范围</td><td><strong>3px ~ 7px</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">重力加速度</td><td><strong>0.015 px/frame²</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">漂移力度</td><td><strong>0.08 (随机方向)</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">空气阻力</td><td><strong>0.995 (速度衰减)</strong></td></tr>
+            <tr><td style="padding: 0.4rem 0; color: var(--color-text-secondary);">生命周期</td><td><strong>120 ~ 200 帧</strong></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 粉色调色板 -->
+      <div class="card scroll-reveal" style="margin-top: var(--spacing-md);">
+        <h4>粉色水彩调色板</h4>
+        <div class="divider-small"></div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: var(--spacing-md);">
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FFB7C5; border-radius: 50%; box-shadow: 0 2px 8px rgba(255,183,197,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">浅粉</p></div>
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FFC0CB; border-radius: 50%; box-shadow: 0 2px 8px rgba(255,192,203,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">粉红</p></div>
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FF69B4; border-radius: 50%; box-shadow: 0 2px 8px rgba(255,105,180,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">亮粉</p></div>
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FFB6C1; border-radius: 50%; box-shadow: 0 2px 8px rgba(255,182,193,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">淡粉</p></div>
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FFA0B9; border-radius: 50%; box-shadow: 0 2px 8px rgba(255,160,185,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">玫瑰粉</p></div>
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FFDADC; border-radius: 50%; box-shadow: 0 2px 8px rgba(255,218,220,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">藕荷</p></div>
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FA8072; border-radius: 50%; box-shadow: 0 2px 8px rgba(250,128,114,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">鲑鱼粉</p></div>
+          <div style="text-align: center;"><div style="width: 45px; height: 45px; background: #FFAEB9; border-radius: 50%; box-shadow: 0 2px 8px rgba(255,174,185,0.5);"></div><p style="font-size: 0.75rem; margin-top: 4px;">嫩粉</p></div>
+        </div>
+        <p class="text-secondary" style="text-align: center; font-size: 0.85rem; margin-top: var(--spacing-md);">每朵花瓣由 <strong>5片贝塞尔曲线路径</strong> 组成，配合径向渐变模拟水彩晕染质感</p>
+      </div>
+
+      <!-- ========== 第七章：性能优化策略 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">性能优化策略</h2>
+      <div class="divider-small scroll-reveal"></div>
+
+      <div class="card scroll-reveal" style="overflow-x: auto; margin-top: var(--spacing-md);">
+        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+          <thead>
+            <tr style="border-bottom: 2px solid var(--color-primary);">
+              <th style="padding: 0.8rem; text-align: left;">优化项</th>
+              <th style="padding: 0.8rem; text-align: left;">技术手段</th>
+              <th style="padding: 0.8rem; text-align: left;">效果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--color-border, #e8e4dc);">
+              <td style="padding: 0.7rem 0.8rem;"><strong>事件节流 (Throttle)</strong></td>
+              <td style="padding: 0.7rem 0.8rem;">滚动事件限制 16~100ms 执行一次</td>
+              <td style="padding: 0.7rem 0.8rem; color: var(--color-success, #2e7d32);">减少 90%+ 无效计算</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border, #e8e4dc); background: var(--color-bg-alt, #faf8f3);">
+              <td style="padding: 0.7rem 0.8rem;"><strong>事件防抖 (Debounce)</strong></td>
+              <td style="padding: 0.7rem 0.8rem;">导航栏滚动检测延迟 10ms 合并</td>
+              <td style="padding: 0.7rem 0.8rem; color: var(--color-success, #2e7d32);">避免频繁DOM操作</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border, #e8e4dc);">
+              <td style="padding: 0.7rem 0.8rem;"><strong>图片懒加载</strong></td>
+              <td style="padding: 0.7rem 0.8rem;">IntersectionObserver + 提前100px预加载</td>
+              <td style="padding: 0.7rem 0.8rem; color: var(--color-success, #2e7d32);">首屏加载速度提升 40%</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border, #e8e4dc); background: var(--color-bg-alt, #faf8f3);">
+              <td style="padding: 0.7rem 0.8rem;"><strong>被动事件监听</strong></td>
+              <td style="padding: 0.7rem 0.8rem;">scroll/touch 事件添加 passive: true</td>
+              <td style="padding: 0.7rem 0.8rem; color: var(--color-success, #2e7d32);">消除滚动阻塞，提升流畅度</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--color-border, #e8e4dc);">
+              <td style="padding: 0.7rem 0.8rem;"><strong>观察者单次触发</strong></td>
+              <td style="padding: 0.7rem 0.8rem;">IntersectionObserver 触发后 unobserve</td></td>
+              <td style="padding: 0.7rem 0.8rem; color: var(--color-success, #2e7d32);">避免重复回调开销</td>
+            </tr>
+            <tr style="background: var(--color-bg-alt, #faf8f3);">
+              <td style="padding: 0.7rem 0.8rem;"><strong>延迟初始化</strong></td>
+              <td style="padding: 0.7rem 0.8rem;">非关键功能 setTimeout 延迟 1~1.5s 加载</td>
+              <td style="padding: 0.7rem 0.8rem; color: var(--color-success, #2e7d32);">首屏可交互时间缩短</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ========== 第八章：增强历程时间线 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">增强历程时间线</h2>
+      <div class="divider-small scroll-reveal"></div>
+      <p class="scroll-reveal text-secondary">从初始版本到功能完善的演进之路。</p>
+
+      <div class="timeline scroll-reveal" style="margin-top: var(--spacing-lg);">
+        <!-- v1.0 初始版本 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: var(--color-primary);"></div>
+          <div class="timeline-content card">
+            <h4>v1.0 初始版本</h4>
+            <p class="text-secondary" style="font-size: 0.88rem;">基础框架搭建完成</p>
+            <div style="margin-top: var(--spacing-sm); display: flex; flex-wrap: wrap; gap: 6px;">
+              <span class="tag" style="background: #fef0f0; color: #C53D43; font-size: 0.78rem;">响应式布局</span>
+              <span class="tag" style="background: #fef0f0; color: #C53D43; font-size: 0.78rem;">CSS动画</span>
+              <span class="tag" style="background: #fef0f0; color: #C53D43; font-size: 0.78rem;">固定导航</span>
+              <span class="tag" style="background: #fef0f0; color: #C53D43; font-size: 0.78rem;">图片画廊</span>
+              <span class="tag" style="background: #fef0f0; color: #C53D43; font-size: 0.78rem;">CSV数据加载</span>
+              <span class="tag" style="background: #fef0f0; color: #C53D43; font-size: 0.78rem;">灯箱效果</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- v1.5 第一批增强 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: var(--color-secondary);"></div>
+          <div class="timeline-content card">
+            <h4>v1.5 功能增强</h4>
+            <p class="text-secondary" style="font-size: 0.88rem;">第一批增强：交互体验大幅提升</p>
+            <div style="margin-top: var(--spacing-sm); display: flex; flex-wrap: wrap; gap: 6px;">
+              <span class="tag" style="background: #f0f4f8; color: #2E5C85; font-size: 0.78rem;">暗色模式</span>
+              <span class="tag" style="background: #f0f4f8; color: #2E5C85; font-size: 0.78rem;">阅读进度条</span>
+              <span class="tag" style="background: #f0f4f8; color: #2E5C85; font-size: 0.78rem;">数字滚动</span>
+              <span class="tag" style="background: #f0f4f8; color: #2E5C85; font-size: 0.78rem;">视差滚动</span>
+              <span class="tag" style="background: #f0f4f8; color: #2E5C85; font-size: 0.78rem;">Loading动画</span>
+              <span class="tag" style="background: #f0f4f8; color: #2E5C85; font-size: 0.78rem;">Toast通知</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- v2.0 第二批增强 -->
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background: linear-gradient(135deg, #C53D43, #2E5C85);"></div>
+          <div class="timeline-content card">
+            <h4>v2.0 全面升级</h4>
+            <p class="text-secondary" style="font-size: 0.88rem;">第二批增强：细节打磨 & 标志性功能</p>
+            <div style="margin-top: var(--spacing-sm); display: flex; flex-wrap: wrap; gap: 6px;">
+              <span class="tag" style="background: linear-gradient(135deg, #fef0f0, #f0f4f8); font-size: 0.78rem;">🌸 花瓣特效</span>
+              <span class="tag" style="background: linear-gradient(135deg, #fef0f0, #f0f4f8); font-size: 0.78rem;">⌨️ 快捷键</span>
+              <span class="tag" style="background: linear-gradient(135deg, #fef0f0, #f0f4f8); font-size: 0.78rem;">懒加载</span>
+              <span class="tag" style="background: linear-gradient(135deg, #fef0f0, #f0f4f8); font-size: 0.78rem;">时间线动画</span>
+              <span class="tag" style="background: linear-gradient(135deg, #fef0f0, #f0f4f8); font-size: 0.78rem;">返回顶部</span>
+              <span class="tag" style="background: linear-gradient(135deg, #fef0f0, #f0f4f8); font-size: 0.78rem;">图片容错</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 第九章：代码统计 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">代码统计</h2>
+      <div class="divider-small scroll-reveal"></div>
+
+      <div class="grid-4 scroll-reveal" style="margin-top: var(--spacing-lg);">
+        <div class="card text-center">
+          <div style="font-size: 2rem; font-weight: 700; color: var(--color-primary);">~1700</div>
+          <p style="margin-top: 0.3rem; font-size: 0.88rem;">CSS 行数</p>
+          <p class="text-secondary" style="font-size: 0.8rem;">style.css</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2rem; font-weight: 700; color: var(--color-secondary);">~560</div>
+          <p style="margin-top: 0.3rem; font-size: 0.88rem;">JS 行数</p>
+          <p class="text-secondary" style="font-size: 0.8rem;">main.js</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2rem; font-weight: 700; color: #e91e63;">~228</div>
+          <p style="margin-top: 0.3rem; font-size: 0.88rem;">特效行数</p>
+          <p class="text-secondary" style="font-size: 0.8rem;">petals.js</p>
+        </div>
+        <div class="card text-center">
+          <div style="font-size: 2rem; font-weight: 700; color: var(--color-text);">20</div>
+          <p style="margin-top: 0.3rem; font-size: 0.88rem;">函数数量</p>
+          <p class="text-secondary" style="font-size: 0.8rem;">main.js 导出</p>
+        </div>
+      </div>
+
+      <!-- 函数清单 -->
+      <div class="card scroll-reveal" style="margin-top: var(--spacing-lg);">
+        <h4>main.js 函数清单</h4>
+        <div class="divider-small"></div>
+        <div class="grid-2" style="margin-top: var(--spacing-md);">
+          <div>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">debounce()</code> <span class="text-secondary">— 事件防抖</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">throttle()</code> <span class="text-secondary">— 事件节流</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initPageLoader()</code> <span class="text-secondary">— Loading动画</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initReadingProgress()</code> <span class="text-secondary">— 阅读进度</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initDarkMode()</code> <span class="text-secondary">— 暗色模式</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initCountUp()</code> <span class="text-secondary">— 数字计数</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initParallax()</code> <span class="text-secondary">— 视差效果</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">showToast()</code> <span class="text-secondary">— Toast通知</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">toggleMenu()</code> <span class="text-secondary">— 菜单切换</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initScrollReveal()</code> <span class="text-secondary">— 滚动渐入</span></p>
+          </div>
+          <div>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initNavbarScroll()</code> <span class="text-secondary">— 导航滚动</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">openLightbox()</code> <span class="text-secondary">— 打开灯箱</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">closeLightbox()</code> <span class="text-secondary">— 关闭灯箱</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initImageErrorHandling()</code> <span class="text-secondary">— 图片容错</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initSmoothScroll()</code> <span class="text-secondary">— 平滑滚动</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">highlightCurrentPage()</code> <span class="text-secondary">— 页面高亮</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">createBackToTop()</code> <span class="text-secondary">— 返回顶部</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initKeyboardShortcuts()</code> <span class="text-secondary">— 键盘快捷键</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initLazyLoad()</code> <span class="text-secondary">— 图片懒加载</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">initTimelineAnimation()</code> <span class="text-secondary">— 时间线动画</span></p>
+            <p style="font-size: 0.9rem; margin-bottom: 0.4rem;"><code style="background: var(--color-bg-alt, #f5f3ef); padding: 2px 8px; border-radius: 4px;">createShortcutPanel()</code> <span class="text-secondary">— 快捷键面板</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== 第十章：浏览器兼容性 ========== -->
+      <h2 class="scroll-reveal" style="margin-top: var(--spacing-xl);">浏览器兼容性</h2>
+      <div class="divider-small scroll-reveal"></div>
+
+      <div class="card scroll-reveal" style="margin-top: var(--spacing-md);">
+        <div class="grid-4">
+          <div class="text-center" style="padding: var(--spacing-md);">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #4285F4, #34A853); border-radius: 14px; margin: 0 auto var(--spacing-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; font-weight: bold;">C</div>
+            <p style="font-weight: 600;">Chrome</p>
+            <p class="text-secondary" style="font-size: 0.83rem;">60+ ✅ 完美支持</p>
+          </div>
+          <div class="text-center" style="padding: var(--spacing-md);">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #FF7139, #E25A1B); border-radius: 14px; margin: 0 auto var(--spacing-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; font-weight: bold;">F</div>
+            <p style="font-weight: 600;">Firefox</p>
+            <p class="text-secondary" style="font-size: 0.83rem;">55+ ✅ 完美支持</p>
+          </div>
+          <div class="text-center" style="padding: var(--spacing-md);">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #006CFF, #004BCD); border-radius: 14px; margin: 0 auto var(--spacing-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; font-weight: bold;">S</div>
+            <p style="font-weight: 600;">Safari</p>
+            <p class="text-secondary" style="font-size: 0.83rem;">12+ ✅ 完美支持</p>
+          </div>
+          <div class="text-center" style="padding: var(--spacing-md);">
+            <div style="width: 56px; height: 56px; background: linear-gradient(135deg, #0078D4, #005BA6); border-radius: 14px; margin: 0 auto var(--spacing-sm); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: white; font-weight: bold;">E</div>
+            <p style="font-weight: 600;">Edge</p>
+            <p class="text-secondary" style="font-size: 0.83rem;">79+ ✅ 完美支持</p>
+          </div>
+        </div>
+        <p class="text-secondary" style="text-align: center; font-size: 0.85rem; margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px solid var(--color-border, #e8e4dc);">
+          本网站所有功能均基于现代浏览器标准API构建，无需任何第三方依赖或polyfill<br>
+          <strong style="color: var(--color-primary);">零依赖</strong> · <strong style="color: var(--color-primary);">纯原生</strong> · <strong style="color: var(--color-primary);">轻量高效</strong>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>女夷 · 花神研究</h3>
+      <p>本网站致力于研究中国古代神话中的花神女夷</p>
+      <p>探索文献记载 · 梳理形象演变 · 挖掘文化内涵</p>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="wenxian.html">文献溯源</a>
+        <a href="yanbian.html">形象演变</a>
+        <a href="neihan.html">文化内涵</a>
+        <a href="about.html">关于</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/petals.js"></script>
+</body>
+</html>

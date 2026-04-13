@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="女夷文献溯源 - 追溯女夷花神记载的历史文献">
+  <title>文献溯源 · 女夷研究</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 阅读进度条 -->
+  <progress class="reading-progress" id="readingProgress" value="0" max="100"></progress>
+
+  <!-- 页面Loading动画 -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">女夷 · 花神</p>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">女夷 <span>花神</span></a>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="wenxian.html" class="active">文献溯源</a></li>
+        <li><a href="yanbian.html">形象演变</a></li>
+        <li><a href="neihan.html">文化内涵</a></li>
+        <li><a href="tech.html">技术总结</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="切换暗色模式 (Ctrl+D)">
+        <!-- 太阳图标（亮色模式显示） -->
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <!-- 月亮图标（暗色模式显示） -->
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <div class="navbar-toggle" id="navbarToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Banner -->
+    <section class="banner banner-short">
+      <img src="pictures/banner2.png" alt="文献溯源" onerror="this.style.display='none'">
+      <div class="banner-overlay">
+        <h1>文献溯源</h1>
+        <p>追溯女夷花神记载的历史文献</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <span>文献溯源</span>
+      </div>
+
+      <h2 class="scroll-reveal">女夷花神记载</h2>
+      <div class="divider-small scroll-reveal"></div>
+      <p class="scroll-reveal">女夷作为花神的记载最早见于先秦至汉代的典籍，后世文献多有引用与发挥。以下整理了历代主要文献中关于女夷的记载。</p>
+
+      <!-- 淮南子 -->
+      <div class="card scroll-reveal">
+        <div class="card-header">
+          <h3 class="card-title">《淮南子》/《淮南洪烈解》</h3>
+        </div>
+        <div class="grid-2">
+          <div>
+            <p><strong>出处：</strong>《淮南子·天文训》</p>
+            <p><strong>卷名：</strong>淮南鸿烈解卷第三“天文训”</p>
+            <p><strong>朝代：</strong>[西汉]</p>
+            <p><strong>作者：</strong>[西汉] 刘安 撰、[东汉] 许慎 撰</p>
+            <p><strong>版本：</strong>四部丛刊景上海涵芬楼藏景钞北宋本</p>
+            <p><strong>来源：</strong><a href="https://www.shidianguji.com/book/DZ1184/chapter/1k85izsae49op?bookId=DZ1184&chapterId=1k85izsae49op&paragraphId=7377422030565703730&keywords=%E5%A5%B3%E5%A4%B7&hightlightIndex=0" target="_blank" rel="noopener noreferrer">识典古籍</a></p>
+            <blockquote>
+          <p>「女夷鼓歌，以司天和，以长百榖禽鸟草木。女夷，主春夏长养之神也。」</p>
+          <cite>——《淮南子·天文训》</cite>
+          </div>
+          <div>
+            <img src="pictures/tianwenxun.png" alt="淮南子配图" class="image-featured" style="margin: 0; height: 500px; object-fit: cover;" onerror="this.style.display='none'">
+          </div>
+        </div>
+        
+        </blockquote>
+        <p><strong>译文：</strong>掌管万物生长的神灵女夷唱歌，掌管天地间的和气，促进各种谷物、禽鸟、草木的生长。</p>
+      </div>
+
+      <!-- 太平御览 -->
+      <div class="card scroll-reveal">
+        <div class="card-header">
+          <h3 class="card-title">《太平御览》</h3>
+        </div>
+        <div class="grid-2">
+          <div>
+            <p><strong>出处：</strong>《太平御览》</p>
+            <p><strong>卷名：</strong>太平御览卷第十九“春中”</p>
+            <p><strong>朝代：</strong>[北宋]</p>
+            <p><strong>作者：</strong>[北宋] 李昉 撰</p>
+            <p><strong>版本：</strong>四部丛刊中华学艺社借照日本帝室图书寮京都</p>
+           <p><strong>来源：</strong><a href="https://www.shidianguji.com/book/SBCK435/chapter/1kgoz7l2hwylh?page_from=reading_page&paragraphId=7431850722179825674&keywords=%E5%A5%B3%E5%A4%B7&version=59" target="_blank" rel="noopener noreferrer">识典古籍</a></p>
+           <blockquote>
+          <p>「女夷鼓歌，女夷，天帝之女，下司时，和春阳，喜乐鼓歌也。以司天和，以长百谷禽兽草木。」</p>
+          <cite>——《太平御览》</cite>
+          </div>
+          <div>
+            <img src="pictures/taipingyulan19.png" alt="太平御览配图" class="image-featured" style="margin: 0; height: 500px; object-fit: cover;" onerror="this.style.display='none'">
+          </div>
+        </div>
+        
+        </blockquote>
+        <p><strong>译文：</strong>女夷击鼓而歌。这位女夷，是天帝的女儿，下凡主掌四时节律，调和春日的生发阳和之气，素来以击鼓高歌为乐。她执掌天地间催生万物的祥和元气，让各类谷物、飞禽走兽、花草草木都得以生长繁育。</p>
+      </div>
+
+        <!-- 太平御览 -->
+      <div class="card scroll-reveal">
+        <div class="card-header">
+          <h3 class="card-title">《太平御览》</h3>
+        </div>
+        <div class="grid-2">
+          <div>
+            <p><strong>出处：</strong>《太平御览》</p>
+            <p><strong>卷名：</strong>太平御览卷第八百三十七“穀”</p>
+            <p><strong>朝代：</strong>[北宋]</p>
+            <p><strong>作者：</strong>[北宋] 李昉 撰</p>
+            <p><strong>版本：</strong>四部丛刊中华学艺社借照日本帝室图书寮京都</p>
+            <p><strong>来源：</strong><a href="https://www.shidianguji.com/book/SBCK435/chapter/1kgozu5lzc93u?bookId=SBCK435&chapterId=1kgozu5lzc93u&paragraphId=7431852490766991369&hightlightIndex=0&refreshId=1776042535259&keywords=%E5%A5%B3%E5%A4%B7&isSearchCurChapter=1" target="_blank" rel="noopener noreferrer">识典古籍</a></p>
+            <blockquote>
+              <p>「女夷鼓歌，以司天和，以长百榖禽兽草木。女夷，主春夏，养长之中也。」</p>
+              <cite>——《太平御览》</cite>
+          </div>
+          <div>
+            <img src="pictures/taipingyulan800.png" alt="太平御览配图" class="image-featured" style="margin: 0; height: 500px; object-fit: cover;" onerror="this.style.display='none'">
+          </div>
+        </div>
+        </blockquote>
+        <p><strong>译文：</strong>女夷击鼓高歌，主掌天地间阴阳调和的生生之气，令各类谷物、飞禽走兽、花草草木都得以生长繁育。女夷，是掌管春夏时令、司职万物生长养育的神祇。</p>
+      </div>
+
+
+
+      <!-- 文献目录 -->
+      <h3 class="scroll-reveal">完整文献目录</h3>
+      <div class="card scroll-reveal">
+        <!-- 搜索框 -->
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="搜索关键词（书名、原文、身份、职能等）..." oninput="filterReferences()">
+          <span class="search-count" id="searchCount"></span>
+        </div>
+        <!-- 文献列表（由JS动态加载CSV渲染） -->
+        <div id="referenceList"></div>
+
+<!-- 分页控件 -->
+        <div class="pagination" id="pagination">
+          <button class="page-btn" id="prevBtn" onclick="prevPage()">上一页</button>
+          <div class="page-numbers" id="pageNumbers"></div>
+          <button class="page-btn" id="nextBtn" onclick="nextPage()">下一页</button>
+          <div class="page-jump">
+            <span>跳至</span>
+            <input type="number" id="jumpInput" min="1" onchange="jumpToPage(this.value)">
+            <span>页</span>
+          </div>
+        </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>女夷 · 花神研究</h3>
+      <p>本网站致力于研究中国古代神话中的花神女夷</p>
+      <p>探索文献记载 · 梳理形象演变 · 挖掘文化内涵</p>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="wenxian.html">文献溯源</a>
+        <a href="yanbian.html">形象演变</a>
+        <a href="neihan.html">文化内涵</a>
+        <a href="about.html">关于</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/petals.js"></script>
+  <!-- 内嵌文献数据（由CSV自动生成，不依赖HTTP请求） -->
+  <script src="reference/ref_data.js"></script>
+  <script>
+  // ========== 文献目录：内嵌数据 + 搜索分页 ==========
+  // 数据来源：reference/ref_data.js（从 nvyi_references.csv 自动生成，442条）
+
+  var ITEMS_PER_PAGE = 20;
+  var allData = [];
+  var filteredData = [];
+  var currentPage = 1;
+
+  function escapeHtml(str) {
+    var d = document.createElement('div');
+    d.appendChild(document.createTextNode(str));
+    return d.innerHTML;
+  }
+
+  function renderItem(row) {
+    var div = document.createElement('div');
+    div.className = 'reference-item';
+
+    // 书名
+    var h4 = document.createElement('h4');
+    h4.textContent = row['书籍名称'] || '\u672a\u77e5\u5178\u7c4d';
+    div.appendChild(h4);
+
+    // 元信息行：书名 · 作者 · 朝代
+    var meta = document.createElement('p');
+    meta.className = 'reference-meta';
+    var parts = [row['书籍名称'] || ''];
+    if (row['作者']) parts.push(row['作者']);
+    if (row['朝代']) parts.push(row['朝代']);
+    meta.textContent = parts.join(' \u00b7 ');
+    div.appendChild(meta);
+
+    // 原文
+    var origText = row['原文文本引用'] || '';
+    if (origText) {
+      var pOrig = document.createElement('p');
+      pOrig.className = 'text-secondary';
+      pOrig.innerHTML = '<strong>\u539f\u6587：</strong>' + escapeHtml(origText);
+      div.appendChild(pOrig);
+    }
+
+    // 卷章
+    var volInfo = row['卷章节信息'] || '';
+    if (volInfo) {
+      var pVol = document.createElement('p');
+      pVol.className = 'text-secondary';
+      pVol.innerHTML = '<strong>\u5377\u7ae0：</strong>' + escapeHtml(volInfo);
+      div.appendChild(pVol);
+    }
+
+    // 身份（直接从独立字段读取）
+    var identity = row['女夷身份'] || '';
+    if (identity) {
+      var pId = document.createElement('p');
+      pId.className = 'text-secondary';
+      pId.innerHTML = '<strong>\u8eab\u4efd：</strong>' + escapeHtml(identity);
+      div.appendChild(pId);
+    }
+
+    // 职能（直接从独立字段读取）
+    var func = row['女夷职能'] || '';
+    if (func) {
+      var pFn = document.createElement('p');
+      pFn.className = 'text-secondary';
+      pFn.innerHTML = '<strong>\u804c\u80fd：</strong>' + escapeHtml(func);
+      div.appendChild(pFn);
+    }
+
+    // 典故（直接从独立字段读取）
+    var allusion = row['相关典故'] || '';
+    if (allusion) {
+      var pAl = document.createElement('p');
+      pAl.className = 'text-secondary';
+      pAl.innerHTML = '<strong>\u5178\u6545：</strong>' + escapeHtml(allusion);
+      div.appendChild(pAl);
+    }
+
+    // 查看原文链接
+    var linkUrl = row['原文链接'] || '';
+    if (linkUrl) {
+      var a = document.createElement('a');
+      a.href = linkUrl; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = '\u67e5\u770b\u539f\u6587';
+      a.style.cssText = 'display:inline-block; margin-top:8px; color:var(--color-primary);';
+      div.appendChild(a);
+    }
+    return div;
+  }
+
+  function initReferenceList() {
+    var container = document.getElementById('referenceList');
+    if (typeof REF_DATA !== 'undefined' && REF_DATA.length > 0) {
+      allData = REF_DATA;
+      filteredData = allData.slice();
+      renderPage(1, false);   // false = 不滚动
+      updatePagination();
+    } else {
+      container.innerHTML = '<div style="text-align:center;padding:40px;color:#c53d43;"><p>\u6587\u732e\u6570\u636e\u52a0\u8f7d\u5931\u8d25</p></div>';
+    }
+  }
+
+  function renderPage(page, shouldScroll) {
+    currentPage = page;
+    var container = document.getElementById('referenceList');
+    var start = (page - 1) * ITEMS_PER_PAGE;
+    container.innerHTML = '';
+    filteredData.slice(start, start + ITEMS_PER_PAGE).forEach(function(row) { container.appendChild(renderItem(row)); });
+    updatePagination();
+    if (shouldScroll !== false) {
+      var el = document.querySelector('.search-box');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function updatePagination() {
+    var tp = Math.ceil(filteredData.length / ITEMS_PER_PAGE);
+    var pn = document.getElementById('pageNumbers');
+    var pb = document.getElementById('prevBtn');
+    var nb = document.getElementById('nextBtn');
+    var ji = document.getElementById('jumpInput');
+    var sc = document.getElementById('searchCount');
+    if (sc) sc.textContent = filteredData.length === allData.length ? '\u5171 ' + allData.length + ' \u6761' : '\u627e\u5230 ' + filteredData.length + ' \u6761 / \u5171 ' + allData.length + ' \u6761';
+    if (ji) { ji.max = tp; ji.value = currentPage; }
+    if (pb) pb.disabled = currentPage <= 1;
+    if (nb) nb.disabled = currentPage >= tp;
+    if (pn) {
+      var h = ''; var mv = 5; var sp = Math.max(1, currentPage - Math.floor(mv/2));
+      var ep = Math.min(tp, sp + mv - 1);
+      if (ep - sp < mv - 1) sp = Math.max(1, ep - mv + 1);
+      for (var i = sp; i <= ep; i++) h += '<button class="page-num' + (i === currentPage ? ' active' : '') + '" onclick="renderPage(' + i + ')">' + i + '</button>';
+      pn.innerHTML = h;
+    }
+  }
+
+  function prevPage() { if (currentPage > 1) renderPage(currentPage - 1); }
+  function nextPage() { var t = Math.ceil(filteredData.length / ITEMS_PER_PAGE); if (currentPage < t) renderPage(currentPage + 1); }
+  function jumpToPage(p) { var t = Math.ceil(filteredData.length / ITEMS_PER_PAGE); var v = parseInt(p); if (v >= 1 && v <= t) renderPage(v); }
+
+  function filterReferences() {
+    var kw = document.getElementById('searchInput').value.trim().toLowerCase();
+    if (!kw) { filteredData = allData.slice(); }
+    else { filteredData = allData.filter(function(r) { return [r['书籍名称'], r['作者'], r['朝代'], r['原文文本引用'], r['卷章节信息'], r['女夷身份'], r['女夷职能'], r['相关典故']].join(' ').toLowerCase().includes(kw); }); }
+    renderPage(1);
+  }
+
+  // 页面加载：强制滚动到顶部 + 初始化文献列表
+  (function() {
+    // 立即滚动到顶部（在任何渲染之前）
+    window.scrollTo(0, 0);
+    // DOMContentLoaded 后再次确保顶部
+    document.addEventListener('DOMContentLoaded', function() {
+      window.scrollTo(0, 0);
+      // 使用 requestAnimationFrame 确保在浏览器渲染之后也保持顶部
+      requestAnimationFrame(function() {
+        window.scrollTo(0, 0);
+        initReferenceList();
+      });
+    });
+    // 额外保险：延迟一次 scrollTo（防止浏览器恢复历史滚动位置）
+    window.addEventListener('load', function() {
+      setTimeout(function() { window.scrollTo(0, 0); }, 0);
+    });
+  })();
+  </script>
+
+</body>
+</html>

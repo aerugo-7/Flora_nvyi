@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="女夷形象演变 - 梳理女夷形象的历史变迁">
+  <title>形象演变 · 女夷研究</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 阅读进度条 -->
+  <progress class="reading-progress" id="readingProgress" value="0" max="100"></progress>
+
+  <!-- 页面Loading动画 -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">女夷 · 花神</p>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">女夷 <span>花神</span></a>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="wenxian.html">文献溯源</a></li>
+        <li><a href="yanbian.html" class="active">形象演变</a></li>
+        <li><a href="neihan.html">文化内涵</a></li>
+        <li><a href="tech.html">技术总结</a></li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="切换暗色模式 (Ctrl+D)">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <div class="navbar-toggle" id="navbarToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Banner -->
+    <section class="banner banner-short">
+      <img src="pictures/xingxiangyanbian.png" alt="形象演变" onerror="this.style.display='none'">
+      <div class="banner-overlay">
+        <h1>形象演变</h1>
+        <p>梳理女夷形象的历史变迁</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <span>形象演变</span>
+      </div>
+
+      <h2 class="scroll-reveal">女夷形象的历史变迁</h2>
+      <div class="divider-small scroll-reveal"></div>
+      <p class="scroll-reveal">女夷的形象在数千年历史中经历了从自然神祇到人文花神的演变，其形象塑造深受各时期文化背景影响。</p>
+
+      <!-- 花神图 -->
+      <div class="gallery scroll-reveal">
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="pictures/beauty.png" alt="花神主图" onerror="this.parentElement.style.display='none'">
+          <div class="gallery-caption">花神主图</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="pictures/huashen3.png" alt="花神不同形象" onerror="this.parentElement.style.display='none'">
+          <div class="gallery-caption">三联画</div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="pictures/huashen1/tubiao1.png" alt="女夷古画" onerror="this.parentElement.style.display='none'">
+          <div class="gallery-caption">女夷鼓歌</div>
+        </div>
+      </div>
+
+      <!-- 演变时间线 -->
+      <h3 class="scroll-reveal">形象演变时间线</h3>
+      <div class="timeline scroll-reveal">
+
+        <!-- 1. 东汉至两宋 -->
+        <div class="timeline-item">
+          <div class="timeline-year">东汉至两宋</div>
+          <div class="timeline-content">
+            <!-- 配图占位 -->
+            <div class="gallery" style="margin-bottom: 15px;">
+              <div class="gallery-item">
+                <img src="pictures/donghanliangsong.png" alt="起源萌芽期" onerror="this.parentElement.style.display='none'">
+              </div>
+            </div>
+            <h4>起源萌芽期 —— 抽象的自然功能神</h4>
+            <p>这是女夷形象的源头与奠基阶段，她的诞生，本就源于上古农耕文明里，先民对春夏生长节律、天地时序运转最朴素的敬畏与具象化想象。在这近千年的时光里，女夷始终没有具体的外貌描写，她不是被凭空创造出的神话人物，而是古人对「春生万物」这一自然规律的人格化投射，是天文信仰体系里纯粹的功能神。</p>
+            <p>她的形象最早落于笔墨，是在东汉《淮南鸿烈解》中，一句「女夷鼓歌，以司天和，以长百谷禽鸟草木」，为她划定了贯穿千年的核心神格 —— 掌管春夏长养、调和天地时序的自然神祇。到了魏晋南北朝，这份对时序的掌控力，让她正式进入了国家祭祀体系，成为官方雩祭仪式里，百姓与官员祈雨、祈求丰年的核心祈请对象，「司天和」的核心职能被进一步强化，也让她从道家天文文献里的文字符号，走进了国家正统的祭祀传统中。</p>
+            <p>步入唐宋，民间花事文化日渐兴盛，花朝节的习俗也逐步普及开来，女夷「长草木」的本源神职，天然就与花卉生长的节律深度绑定。这一时期的文人诗文中，开始频繁出现「女夷司花」的表述，虽然还没有正式将她称作花神，但她的管辖范围，已经从广义的百谷草木，慢慢向花卉领域倾斜；而北宋《太平御览》中「天帝之女，下司时，和春阳，喜乐鼓歌也」的注解，更是让她彻底跳出了冰冷的自然规律符号，完成了向人格化神祇的初步转型，花神形象的雏形，也在这一过程中悄然显现。</p>
+            <blockquote class="reference-quote">「女夷鼓歌，以司天和，以长百谷禽鸟草木。女夷，春夏长养之神也。」——《淮南鸿烈解》</blockquote>
+            <blockquote class="reference-quote">「女夷，天帝之女，下司时，和春阳，喜乐鼓歌也。」——《太平御览》</blockquote>
+            <p><strong>核心特征：</strong>以「春夏长养之神」为核心身份，「鼓歌」成为贯穿其形象始终的标志性行为符号；从抽象的自然规律符号，逐步完成人格化转型，与花事、花神身份的关联持续加深，为后续形象演变筑牢了根基。</p>
+          </div>
+        </div>
+
+        <!-- 2. 元代 -->
+        <div class="timeline-item">
+          <div class="timeline-year">元代</div>
+          <div class="timeline-content">
+            <div class="gallery" style="margin-bottom: 15px;">
+              <div class="gallery-item">
+                <img src="pictures/yuandai.png" alt="身份确立期" onerror="this.parentElement.style.display='none'">
+              </div>
+            </div>
+            <h4>身份确立期 —— 花神身份官方认定，具象形象首次出现</h4>
+            <p>元代是女夷形象演变中，具有里程碑意义的转折时期。前代数百年的铺垫与演化，终于在这一时期迎来了两个关键突破：一是花神身份得到了官方典籍的正式认定，二是女夷首次拥有了具象化的外貌描写，彻底完成了从抽象意象到具象人格神的跨越。</p>
+            <p>在此之前，女夷与花神的关联，只散见于文人的诗文创作中，从未有过官方层面的明确界定。而元代《古今韵会举要》在「夷」字条下，直接标注了「女夷，花神」短短四字，这是现存古籍中，首次在官方字书中对女夷的花神身份进行正式注解，相当于为她的花神身份盖下了官方认证的印章，也标志着女夷的花神身份，在元代已经形成了普遍的民间共识。</p>
+            <p>更重要的是，元代文人萨都剌在《汉宫早春曲》中，写下了「女夷击鼓穿花去，宝胜金环翠作堆」的诗句，这是千年来，文人首次用笔墨为女夷勾勒出具体的样貌。在此之前，人们只知道她司春、掌花、善鼓歌，却从未有过关于她穿着、装饰的具体描写，而这句诗，为女夷定下了「宝胜、金环、翠色装饰」的核心视觉符号，让这位原本只存在于职能描述与意象表达中的女神，第一次有了清晰可感的模样，也为后世女夷形象的定型，埋下了最关键的伏笔。</p>
+            <blockquote class="reference-quote">「女夷，花神。」——《古今韵会举要》</blockquote>
+            <blockquote class="reference-quote">「女夷击鼓穿花去，宝胜金环翠作堆。」——《雁门集·汉宫早春曲》</blockquote>
+            <p><strong>核心特征：</strong>官方典籍正式认定其花神身份，完成了从「长养之神」到「正统花神」的核心身份转型；首次出现具象化的外貌与装饰描写，确立了贯穿元明清三代的核心视觉符号，让女夷的形象彻底落地。</p>
+          </div>
+        </div>
+
+        <!-- 3. 明代 -->
+        <div class="timeline-item">
+          <div class="timeline-year">明代</div>
+          <div class="timeline-content">
+            <div class="gallery" style="margin-bottom: 15px;">
+              <div class="gallery-item">
+                <img src="pictures/ming.png" alt="发展丰满期" onerror="this.parentElement.style.display='none'">
+              </div>
+            </div>
+            <h4>发展丰满期 —— 道教化转型，形象全面丰满</h4>
+            <p>明代是女夷花神形象全面丰满、全面普及的关键时期。这一时期，明代笔记文学的兴盛、道教文化的广泛传播，再加上花朝节已经成为全国性的民俗节日，三大因素共同推动着女夷的形象，从官方典籍的文字里，彻底走进了民间的生活中，不仅神话体系更完整，外貌、气质、神格也得到了全方位的填充。</p>
+            <p>在花神职能的完善上，明代刘基在《诚意伯刘文成公文集》中，明确写下「女夷司花之任，领东皇之命，掌百卉之荣」，不仅再次夯实了她的花神身份，更明确了她在神话体系中的定位 —— 受春神东皇统领，专职掌管天下百卉枯荣，让她的花神职能有了完整的体系支撑，不再是孤立的职能设定。</p>
+            <p>在形象的仙真化转型上，明代道教文化的兴盛，让女夷被正式纳入道教仙真体系，《月令广义》《群芳谱》中均记载其为魏夫人弟子，让她从民间信仰里的花神，变成了有完整仙班谱系的女仙；而明代笔记《龙江梦余录》《戏瑕》中「年二百岁，颜如童子」的记载，更是为她定下了「长寿童颜」的核心面容特征，完美契合了她主掌春生、司掌生机的神格；《狮山掌录》中「莲花女夷」的称呼，又为她增添了圣洁清雅的出尘气质，让这位花神的仙真形象，变得愈发立体。</p>
+            <p>与此同时，明代各地方志中，已经随处可见「二月十二花朝，祭女夷神，赏红」的记载，这意味着女夷不再是只存在于文人笔墨与道教典籍中的神祇，而是真正成为了民间花朝节里，百姓普遍供奉的主神，她的信仰，在明代完成了从官方到民间的全面落地。</p>
+            <blockquote class="reference-quote">「年二百岁，颜如童子。」——《龙江梦余录》《戏瑕》</blockquote>
+            <blockquote class="reference-quote">「莲花女夷，主管春夏万物生长。」——《狮山掌录》</blockquote>
+            <blockquote class="reference-quote">「女夷司花之任，领东皇之命，掌百卉之荣。」——《诚意伯刘文成公文集》</blockquote>
+            <p><strong>核心特征：</strong>确立了「长寿童颜」的核心面容特征，「莲花女夷」的意象进一步强化了其仙真气质；完成道教化转型，纳入正统仙真体系，花神职能与神话叙事全面完善；民间信仰全面普及，成为花朝节官方与民间共同认可的祭祀主神。</p>
+          </div>
+        </div>
+
+        <!-- 4. 清代 -->
+        <div class="timeline-item">
+          <div class="timeline-year">清代</div>
+          <div class="timeline-content">
+            <div class="gallery" style="margin-bottom: 15px;">
+              <div class="gallery-item">
+                <img src="pictures/qing.png" alt="固化成熟期" onerror="this.parentElement.style.display='none'">
+              </div>
+            </div>
+            <h4>固化成熟期 —— 官方规范与民间世俗化，形象最终定型</h4>
+            <p>清代是女夷形象的集大成时期，也是她形象彻底固化、全社会普及的最终阶段。基于现存古籍的统计，清代关于女夷花神的相关记载，占了总数的六成以上，上至皇家宫廷的御制典籍、官方类书，下至市井民间的文人别集、地方志、笔记小说，随处可见女夷的身影，她的花神身份，在这一时期实现了从皇家到民间的全民共识，形象也在官方规范与民间创作的双向补充中，最终完全定型。</p>
+            <p>在官方层面，清代对神祇祭祀的规范化程度远超前代，大型类书《古今图书集成・岁功典》专门设立了「女夷部」，系统梳理了前代所有关于女夷的记载，相当于为她的花神身份，盖下了最终的官方定论；皇家更是在承德避暑山庄、圆明园中专门敕建汇万总春之庙（花神庙），将女夷奉为核心供奉主神，乾隆的御制诗文中，更是为她定下了符合皇家祭祀规制的正统形象 —— 身着赭黄袍、手持牙笏，晓妆如杏般芳鲜，端严温婉，符合国家祭祀神祇的仪制规范，也让她彻底纳入了清代正统的神祇祭祀体系。</p>
+            <p>在民间层面，女夷的形象则变得愈发鲜活、愈发有烟火气，彻底褪去了神祇的刻板与疏离。清代文人的笔墨里，为她填充了更多细腻的、人性化的细节：《九烟先生遗集》里「真容俨未笄」的描述，将她的容貌定格为尚未行及笄礼的十五岁少女，与明代「颜如童子」的设定一脉相承，最终定型了「永生少女」的核心面容；《𢈪堂集》中「艳身材」的描写，勾勒出她丰美匀称的体态；《御制诗初集》《盛京通志》里「玉手亲将羯鼓挝」的诗句，补全了她执鼓的灵动细节；而《御制乐善堂全集定本》中「向人不语如有情，倚屏却坐羞银檠」的描写，更是为她赋予了温婉羞涩、有情有感的人性化神态，让她不再是高高在上的冰冷神祇，而是变成了有性情、有温度、有烟火气的少女花神。</p>
+            <p>最终，官方典籍里的端严正统，与民间创作中的柔美鲜活融合在一起，让女夷的形象彻底定型，成为了华夏花神谱系中，最具正统性、最具代表性的核心花神。</p>
+            <blockquote class="reference-quote">「真容俨未笄，应是女夷住。」——《九烟先生遗集》</blockquote>
+            <blockquote class="reference-quote">「赭黄袍衬晓妆鲜，手把牙笏立御筵。」——《御制诗集》</blockquote>
+            <blockquote class="reference-quote">「金钿掠鬓玉簪横，仙骨如冰裁成。向人不语如有情，倚屏却坐羞银檠。」——《御制乐善堂全集定本》</blockquote>
+            <blockquote class="reference-quote">「艳身材，称不得风流担。」——《𢈪堂集》</blockquote>
+            <blockquote class="reference-quote">「玉手亲将羯鼓挝，女夷春令布寰中。」——《御制诗初集》《盛京通志》</blockquote>
+            <p><strong>核心特征：</strong>官方层面通过类书修撰、皇家祭祀，确立了符合祀典规制的端严正统形象，彻底固化了其官方花神的身份；民间层面则进一步丰富了她的容貌、体态、神态细节，定型了「未及笄的永生少女」核心形象；最终形成了兼具仙真清雅、花神柔美、神祇威严的完整形象，成为华夏花神谱系的核心代表。</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 艺术表现 -->
+      <h3 class="scroll-reveal">艺术表现形态</h3>
+      <div class="grid-2 scroll-reveal">
+        <div class="card">
+          <h4>绘画作品</h4>
+          <p>历代画家创作的的女夷题材绘画，包括卷轴画、年画、版画等，风格从写意到写实不等。</p>
+          <div class="tag">工笔重彩</div>
+          <div class="tag">写意花鸟</div>
+          <div class="tag">民间木版年画</div>
+        </div>
+        <div class="card">
+          <h4>雕塑造像</h4>
+          <p>寺庙、祠堂中的女夷塑像，以及可移动的陶瓷、木雕造像，展现民间对花神的崇敬。</p>
+          <div class="tag">寺庙塑像</div>
+          <div class="tag">陶瓷造像</div>
+          <div class="tag">木雕神像</div>
+        </div>
+        <div class="card">
+          <h4>文学描写</h4>
+          <p>诗词文赋中的女夷形象塑造，赋予其典雅高洁的气质，成为中国文学中的花神原型。</p>
+          <div class="tag">诗词</div>
+          <div class="tag">辞赋</div>
+          <div class="tag">小说</div>
+        </div>
+        <div class="card">
+          <h4>民俗图像</h4>
+          <p>年画、剪纸、刺绣等民间艺术中的女夷形象，充满吉祥寓意与乡土气息。</p>
+          <div class="tag">年画</div>
+          <div class="tag">剪纸</div>
+          <div class="tag">刺绣</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 灯箱 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>女夷 · 花神研究</h3>
+      <p>本网站致力于研究中国古代神话中的花神女夷</p>
+      <p>探索文献记载 · 梳理形象演变 · 挖掘文化内涵</p>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="wenxian.html">文献溯源</a>
+        <a href="yanbian.html">形象演变</a>
+        <a href="neihan.html">文化内涵</a>
+        <a href="about.html">关于</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/petals.js"></script>
+  <script>
+    // 灯箱功能
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  </script>
+</body>
+</html>

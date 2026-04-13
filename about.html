@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="关于女夷 - 项目介绍">
+  <title>关于 · 女夷研究</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 阅读进度条 -->
+  <progress class="reading-progress" id="readingProgress" value="0" max="100"></progress>
+
+  <!-- 页面Loading动画 -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-content">
+      <div class="loader-spinner"></div>
+      <p class="loader-text">女夷 · 花神</p>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">女夷 <span>花神</span></a>
+      <ul class="navbar-menu" id="navbarMenu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="wenxian.html">文献溯源</a></li>
+        <li><a href="yanbian.html">形象演变</a></li>
+        <li><a href="neihan.html">文化内涵</a></li>
+        <li><a href="tech.html">技术总结</a></li>
+        <li><a href="about.html" class="active">关于</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="切换暗色模式 (Ctrl+D)">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <div class="navbar-toggle" id="navbarToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <!-- Banner -->
+    <section class="banner banner-short">
+      <img src="pictures/banner6.png" alt="关于女夷" onerror="this.style.display='none'">
+      <div class="banner-overlay">
+        <h1>关于女夷</h1>
+        <p>项目介绍</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span>/</span>
+        <span>关于</span>
+      </div>
+
+      <!-- 项目介绍 -->
+      <div class="grid-2 scroll-reveal">
+        <div>
+          <h2>关于项目</h2>
+          <div class="divider-small"></div>
+          <p>「女夷」网站是一个专注于中国古代花神文化的研究型展示平台。</p>
+          <p>我们致力于系统整理女夷相关的历史文献、梳理其形象演变轨迹、深入挖掘其文化内涵，为研究者和文化爱好者提供丰富的参考资料。</p>
+          <p>网站融合传统学术研究与现代网页设计，力求以典雅、专业的形式呈现女夷这一中国传统文化中的重要神祇形象。</p>
+        </div>
+        <div>
+          <img src="pictures/about.png" alt="书斋场景" class="image-featured" style="margin: 0; height: 400px; object-fit: cover;" onerror="this.style.display='none'">
+        </div>
+      </div>
+
+      <!-- 项目特点 -->
+      <h3 class="scroll-reveal" style="margin-top: var(--spacing-xl);">项目特点</h3>
+      <div class="grid-3 scroll-reveal">
+        <div class="card text-center">
+          <h4 style="font-size: 2rem; margin-bottom: var(--spacing-sm);">📚</h4>
+          <h4>文献丰富</h4>
+          <p class="text-secondary">收录153条花神记载、442条相关文献</p>
+        </div>
+        <div class="card text-center">
+          <h4 style="font-size: 2rem; margin-bottom: var(--spacing-sm);">🎨</h4>
+          <h4>设计典雅</h4>
+          <p class="text-secondary">古典雅致风格，水墨意境与中国色</p>
+        </div>
+        <div class="card text-center">
+          <h4 style="font-size: 2rem; margin-bottom: var(--spacing-sm);">📱</h4>
+          <h4>体验流畅</h4>
+          <p class="text-secondary">响应式布局，多端适配</p>
+        </div>
+      </div>
+
+      <!-- 数据来源 -->
+      <h3 class="scroll-reveal" style="margin-top: var(--spacing-xl);">数据来源</h3>
+      <div class="card scroll-reveal">
+        <div class="grid-3">
+          <div>
+            <h4>Nuyi Records</h4>
+            <p class="text-secondary">在识典古籍平台系统整理历代典籍中关于女夷作为花神的记载</p>
+            <div class="tag">153条</div>
+          </div>
+          <div>
+            <h4>形象信息表</h4>
+            <p class="text-secondary">在识典古籍平台系统整理女夷形象在历史中的变迁与发展</p>
+            <div class="tag">406条</div>
+          </div>
+          <div>
+            <h4>相关记载</h4>
+            <p class="text-secondary">收录与女夷相关的各类文献资料</p>
+            <div class="tag">442条</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 致谢 -->
+      <h3 class="scroll-reveal" style="margin-top: var(--spacing-xl);">致谢</h3>
+      <div class="card scroll-reveal">
+        <p>感谢历代典籍的编纂者与研究者，为我们留下了宝贵的文化遗产。</p>
+        <p>感谢识典古籍平台提供便捷的古籍查阅方式。</p>
+        <p>除古籍图像，其他图片均为豆包AI生成。</p>
+        <blockquote>
+          <p>「女夷鼓歌以司天和，以长百谷禽兽草木。」</p>
+          <cite>——《淮南子·天文训》</cite>
+        </blockquote>
+      </div>
+
+      <!-- 联系方式 -->
+      <h3 class="scroll-reveal" style="margin-top: var(--spacing-xl);">联系方式</h3>
+      <div class="card scroll-reveal text-center">
+        <p>如有疑问或建议，欢迎通过以下方式联系我们：</p>
+        <p class="text-secondary mt-2">mail: <a href="mailto:2985693681@qq.com">2985693681@qq.com</a></p>
+        <p class="text-secondary">Version: 2.0 Final (2026)</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>女夷 · 花神研究</h3>
+      <p>传承花神文化 · 弘扬中华文明</p>
+      <div class="footer-links">
+        <a href="index.html">首页</a>
+        <a href="wenxian.html">文献溯源</a>
+        <a href="yanbian.html">形象演变</a>
+        <a href="neihan.html">文化内涵</a>
+        <a href="about.html">关于</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/petals.js"></script>
+</body>
+</html>
